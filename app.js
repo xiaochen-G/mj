@@ -10,7 +10,7 @@ function hgWireFav(b){
   if(!b)return;
   var id=b.getAttribute('data-id');
   function item(){return {id:id,name:b.getAttribute('data-name'),pic:b.getAttribute('data-pic'),remarks:b.getAttribute('data-remarks'),eps:b.getAttribute('data-eps')};}
-  function paint(){var f=hgFavHas(id);b.textContent=f?'★ 已收藏':'☆ 收藏';if(f){b.classList.add('on');}else{b.classList.remove('on');}}
+  function paint(){var f=hgFavHas(id);var ric=b.querySelector('.ric');if(ric){ric.textContent=f?'★':'☆';}else{b.textContent=f?'★ 已收藏':'☆ 收藏';}if(f){b.classList.add('on');}else{b.classList.remove('on');}}
   function syncLocal(on){var has=hgFavHas(id);if(on&&!has){hgFavToggle(item());}if(!on&&has){hgFavToggle({id:id});}paint();}
   b.addEventListener('click',function(){
     hgMeP.then(function(me){
@@ -60,20 +60,25 @@ var hgMeP=(function(){
     return hgMe;
   }).catch(function(){return hgMe;});
 })();
-// --- ddys-style chrome: dark-mode toggle + search overlay (2026-11-15) ---
+// --- search overlay + theater filter toggle + feed share (2026-12-08) ---
 (function(){
-  var tb=document.getElementById('themeBtn');
-  function paint(){var d=document.documentElement.getAttribute('data-theme')==='dark';if(tb)tb.textContent=d?'☀️':'🌙';}
-  if(tb){tb.addEventListener('click',function(){
-    var d=document.documentElement.getAttribute('data-theme')==='dark';
-    if(d){document.documentElement.removeAttribute('data-theme');try{localStorage.removeItem('hg_theme');}catch(e){}}
-    else{document.documentElement.setAttribute('data-theme','dark');try{localStorage.setItem('hg_theme','dark');}catch(e){}}
-    paint();
-  });paint();}
   var sb=document.getElementById('searchBtn'),ov=document.getElementById('searchOverlay'),sc=document.getElementById('searchClose');
   if(sb&&ov){sb.addEventListener('click',function(){ov.hidden=false;var i=ov.querySelector('input');if(i){i.focus();}});}
   if(sc&&ov){sc.addEventListener('click',function(){ov.hidden=true;});}
   if(ov){ov.addEventListener('click',function(e){if(e.target===ov){ov.hidden=true;}});}
+  var fb=document.getElementById('filterBtn'),tr=document.getElementById('tagRow');
+  if(fb&&tr){fb.addEventListener('click',function(){tr.hidden=!tr.hidden;});}
+  var rails=document.querySelectorAll('.fav-rail');
+  for(var i=0;i<rails.length;i++){hgWireFav(rails[i]);}
+  var shares=document.querySelectorAll('.share-rail');
+  for(var j=0;j<shares.length;j++)(function(btn){
+    btn.addEventListener('click',function(){
+      var url=new URL(btn.getAttribute('data-url'),location.href).href;
+      var title=btn.getAttribute('data-title')||document.title;
+      if(navigator.share){navigator.share({title:title,url:url}).catch(function(){});}
+      else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).catch(function(){});}
+    });
+  })(shares[j]);
 })();
 // --- pager jump box (2026-11-15) ---
 (function(){

@@ -1,11 +1,11 @@
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background-color:#ffffff;background-image:linear-gradient(#f3f4f6 1px,transparent 1px),linear-gradient(90deg,#f3f4f6 1px,transparent 1px);background-size:28px 28px;color:#111827;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;padding:16px}
-.card{width:min(92vw,360px);background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;padding:30px 24px;text-align:center;box-shadow:0 1px 3px rgba(16,24,40,.06)}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#dff7ef 0,#f4f7f7 240px);color:#14181a;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;padding:16px}
+.card{width:min(92vw,360px);background:#ffffff;border-radius:20px;padding:34px 24px;text-align:center;box-shadow:0 10px 34px rgba(0,90,64,.10)}
 .logo{font-size:42px;line-height:1}
 h1{font-size:20px;font-weight:800;margin:10px 0 4px}
-.sub{color:#6b7280;font-size:13px;margin:0 0 22px}
-input{width:100%;padding:12px 14px;border-radius:8px;border:1px solid #e5e7eb;background:#ffffff;color:#111827;font-size:16px;outline:none;font-family:inherit}
-input:focus{border-color:#111827}
-button{width:100%;margin-top:14px;padding:12px;border:0;border-radius:999px;background:#111827;color:#ffffff;font-size:15.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.sub{color:#8a9199;font-size:13px;margin:0 0 22px}
+input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid #e3eae8;background:#f4f7f7;color:#14181a;font-size:16px;outline:none;font-family:inherit}
+input:focus{border-color:#00d9a6}
+button{width:100%;margin-top:14px;padding:13px;border:0;border-radius:999px;background:linear-gradient(90deg,#00d9a6,#cff26e);color:#07351f;font-size:15.5px;font-weight:800;cursor:pointer;font-family:inherit}
 .err{color:#dc2626;font-size:13px;margin:0 0 12px}
 .cf-turnstile{display:flex;justify-content:center}
